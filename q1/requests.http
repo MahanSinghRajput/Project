@@ -1,0 +1,34 @@
+### Ye file VS Code ki "REST Client" extension ke liye hai.
+### Pehle server start karo (npm start), phir upar se neeche ek-ek "Send Request" dabao.
+
+### 1. Book add karo
+# @name book
+POST http://localhost:8000/api/books
+Content-Type: application/json
+
+{ "title": "Clean Code", "author": "Robert Martin", "category": "Technology", "totalCopies": 3 }
+
+### 2. Saari books
+GET http://localhost:8000/api/books
+
+### 3. Category se filter
+GET http://localhost:8000/api/books?category=Technology
+
+### 4. Book issue karo (dueDate purani hai, taaki fine dikhe)
+# @name issue
+POST http://localhost:8000/api/issues
+Content-Type: application/json
+
+{ "book": "{{book.response.body.$.data._id}}", "memberId": "LIB0042", "memberName": "Asha", "dueDate": "2026-12-01" }
+
+### 5. Issues ki list
+GET http://localhost:8000/api/issues?status=issued&memberId=LIB0042&overdue=true&page=1&limit=5
+
+### 6. Stats
+GET http://localhost:8000/api/issues/stats
+
+### 7. Ek issue (book details ke saath)
+GET http://localhost:8000/api/issues/{{issue.response.body.$.data._id}}
+
+### 8. Book return karo
+PATCH http://localhost:8000/api/issues/{{issue.response.body.$.data._id}}/return

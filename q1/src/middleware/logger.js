@@ -1,0 +1,10 @@
+// Prints: METHOD URL time-taken
+function logger(req, res, next) {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} - ${Date.now() - start} ms`);
+  });
+  next();
+}
+
+module.exports = logger;
