@@ -1,0 +1,47 @@
+### VS Code "REST Client" extension ke liye. Pehle npm start, phir upar se neeche "Send Request" dabao.
+
+### 1. Author register
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{ "name": "Amit", "email": "amit@college.com", "password": "secret123", "role": "author" }
+
+### 2. Reader register
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{ "name": "Neha", "email": "neha@college.com", "password": "secret123", "role": "reader" }
+
+### 3. Author login
+# @name author
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{ "email": "amit@college.com", "password": "secret123" }
+
+### 4. Reader login
+# @name reader
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{ "email": "neha@college.com", "password": "secret123" }
+
+### 5. Article publish (sirf author)
+# @name article
+POST http://localhost:8000/api/articles
+Authorization: Bearer {{author.response.body.$.data.token}}
+Content-Type: application/json
+
+{ "title": "My first article", "body": "This article body is longer than twenty characters." }
+
+### 6. Saare articles
+GET http://localhost:8000/api/articles
+Authorization: Bearer {{reader.response.body.$.data.token}}
+
+### 7. Like (sirf reader)
+POST http://localhost:8000/api/articles/{{article.response.body.$.data._id}}/like
+Authorization: Bearer {{reader.response.body.$.data.token}}
+
+### 8. Delete (sirf jisne likha)
+DELETE http://localhost:8000/api/articles/{{article.response.body.$.data._id}}
+Authorization: Bearer {{author.response.body.$.data.token}}
